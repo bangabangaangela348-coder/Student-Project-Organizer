@@ -1,8 +1,5 @@
 "use strict";
-/* =========================================================
-   activities.js — WBS F1–F8: activities & projects list,
-   status filters, CRUD
-   ========================================================= */
+
 
 const Activities = (() => {
   const f = { subject: "all", search: "", type: "all", status: "all" };
