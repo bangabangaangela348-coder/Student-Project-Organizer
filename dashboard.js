@@ -14,7 +14,7 @@ const Dashboard = (() => {
     $("#dashGreeting").textContent = `Welcome, ${user.fullName}`;
 
      
-/*==  ==*/
+/*== process the activities and calculate how many are pending, overdue, urgent and completed  ==*/
     const items = d.activities.map(a => ({ a, s: deadlineStatus(a), subject: d.subjects.find(x => x.id === a.subjectId) }));
     const pending = items.filter(x => x.s.key !== "completed");
     const overdue = pending.filter(x => x.s.key === "overdue").length;
