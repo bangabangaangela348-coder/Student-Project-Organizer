@@ -517,12 +517,12 @@ textarea {
 
 /* ===== DASHBOARD ===== */
 .banner {
-  min-height: 150px;
+  min-height: 50px;
   display: grid;
   place-items: center;
   margin: 35px 6px 20px;
   padding: 20px;
-  border-radius: 6px;
+  border-radius: 6px; /*6*/
   background: var(--banner-bg);
   text-align: center;
 }
