@@ -1,5 +1,5 @@
 /* ===== THEME TOKENS ===== */
-:root{color-scheme:dark;--bg:#0F2017;--side:#0A1810;--active:#21402F;--card:#15291D;--line:#2A4636;--gold:#A8C4A0;--text:#DCE9DC;--muted:#8FAE98;
+:root{color-scheme:light;--bg:#0F2017;--side:#0A1810;--active:#21402F;--card:#15291D;--line:#2A4636;--gold:#A8C4A0;--text:#DCE9DC;--muted:#8FAE98;
   --banner-bg:linear-gradient(120deg,#21402F 0%,#15291D 100%);--banner-text:#A8C4A0;
   --c-pending:#2a9d8f;--c-completed:#4caf7a;--c-overdue:#e63946;--c-soon:#f4a261}
 :root[data-theme="light"]{color-scheme:light;--bg:#F2F4EC;--card:#FFFFFF;--line:#DDE5D9;--active:#DCE5D8;--gold:#2F6B45;--text:#24382B;--muted:#6B7C6E;
