@@ -11,7 +11,7 @@ const Dashboard = (() => {
   function render() {
     const d = Store.data();
     const user = Store.currentUser();
-    $("#dashGreeting").textContent = `Welcome, ${user.userName}`;
+    $("#dashGreeting").textContent = `Welcome, ${user.fullName}`;
 
      
 /*== process the activities and calculate how many are pending, overdue, urgent and completed  ==*/
