@@ -83,3 +83,83 @@ const Settings = (() => {
 
   return { init, render };
 })();
+
+/* ADD-ON: DELETE ACCOUNT WITH APP CONFIRMATION */
+(() => {
+  const accountList = document.querySelector("#accountList");
+  if (!accountList) return;
+
+  function addDeleteButtons() {
+    accountList.querySelectorAll(".settings-row[data-id]").forEach(row => {
+      if (row.querySelector('[data-act="delete"]')) return;
+
+      const activeLabel = row.querySelector(".tag-active");
+      const switchButton = row.querySelector('[data-act="switch"]');
+
+      const actions = document.createElement("span");
+      actions.style.display = "flex";
+      actions.style.alignItems = "center";
+      actions.style.gap = "8px";
+
+      if (activeLabel) actions.appendChild(activeLabel);
+      if (switchButton) actions.appendChild(switchButton);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "btn-sm btn-delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.dataset.act = "delete";
+
+      // Prevent deleting the active account
+      deleteButton.disabled =
+        row.dataset.id === String(Store.session());
+
+      actions.appendChild(deleteButton);
+      row.appendChild(actions);
+    });
+  }
+
+  const observer = new MutationObserver(addDeleteButtons);
+  observer.observe(accountList, { childList: true });
+
+  addDeleteButtons();
+
+  accountList.addEventListener("click", e => {
+    const button = e.target.closest('[data-act="delete"]');
+    if (!button || button.disabled) return;
+
+    const row = button.closest(".settings-row[data-id]");
+    if (!row) return;
+
+    const id = row.dataset.id;
+    const account = Store.users().find(
+      user => String(user.id) === id
+    );
+
+    if (!account) return;
+
+    // Use the same confirmation dialog as Delete Subject
+    Modal.confirm(
+      `Delete account "${account.fullName}"?`,
+      {
+        title: "Delete account",
+        confirmText: "Delete",
+        danger: true
+      },
+      () => {
+        const updatedUsers = Store.users().filter(
+          user => String(user.id) !== id
+        );
+
+        Store.saveUsers(updatedUsers);
+
+        // Remove the account's saved data
+        localStorage.removeItem("spm_data_" + id);
+
+        Settings.render();
+        toast("Account deleted");
+      }
+    );
+  });
+})();
+
