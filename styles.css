@@ -1050,6 +1050,23 @@ textarea {
   color: var(--gold);
   font-size: 11px;
 }
+/* DELETE ACCOUNT BUTTON */
+.btn-delete {
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.btn-delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 
 /* ================================================================== MODALS AND TOASTS ==================================================== */
 .modal-backdrop {
