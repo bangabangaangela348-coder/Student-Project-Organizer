@@ -1,14 +1,5 @@
 "use strict";
-/* =========================================================
-   storage.js — LocalStorage state, multi-user store, seed data
-   Keys:
-     spm_users       -> [{id, fullName, email, username, password}]
-     spm_session     -> id of the logged-in user
-     spm_data_<id>   -> { subjects, activities, notifs }   (one per user)
-     spm_theme       -> "dark" | "light"
-   NOTE: passwords are stored in plain text — fine for a classroom
-   demo, but a real app needs a backend and hashed passwords.
-   ========================================================= */
+
 
 const Store = (() => {
   const K_USERS = "spm_users", K_SESSION = "spm_session", K_THEME = "spm_theme";
