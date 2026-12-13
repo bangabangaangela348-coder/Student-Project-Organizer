@@ -1,7 +1,5 @@
 "use strict";
-/* =========================================================
-   utils.js — DOM helpers, date helpers, deadline status engine
-   ========================================================= */
+
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -20,12 +18,7 @@ const fmtDate = s => s
   ? parseYmd(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
   : "No deadline";
 
-/**
- * Deadline status engine.
- * Returns { key, label, note, urgent, rank, days }
- *   key:  completed | overdue | today | soon | upcoming | none
- *   rank: lower = more pressing (used for sorting)
- */
+
 function deadlineStatus(act) {
   if (act.status === "Completed") {
     return { key: "completed", label: "Completed", note: "Completed", urgent: false, rank: 5, days: null };
@@ -46,10 +39,10 @@ function deadlineStatus(act) {
   return { key: "upcoming", label: "Upcoming", note: `Due in ${days} days`, urgent: !!act.urgent, rank: act.urgent ? 2 : 3, days };
 }
 
-/** Collapse status key into the three calendar/filter groups. */
+
 const statusGroup = s => s.key === "completed" ? "completed" : s.key === "overdue" ? "overdue" : "pending";
 
-/** Sort comparator for {s: deadlineStatus} wrappers: most pressing first, then earliest deadline. */
+
 function byPriority(x, y) {
   if (x.s.rank !== y.s.rank) return x.s.rank - y.s.rank;
   const dx = x.a.deadline || "9999-99-99", dy = y.a.deadline || "9999-99-99";
