@@ -1,8 +1,4 @@
 "use strict";
-/* =========================================================
-   subjects.js — WBS E1–E6: subject list, search bar,
-   add / edit / view / delete subjects
-   ========================================================= */
 
 const Subjects = (() => {
   let query = "";
