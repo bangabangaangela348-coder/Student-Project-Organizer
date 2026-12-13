@@ -1,8 +1,5 @@
 "use strict";
-/* =========================================================
-   settings.js — WBS I1–I5: profile view/edit, account settings,
-   switch account, logout
-   ========================================================= */
+
 
 const Settings = (() => {
   function render() {
