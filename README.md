@@ -1,6 +1,6 @@
 # Student Project Organizer
 
-A browser-based student task management application that helps students organize subjects, activities, projects, and deadlines in one place. It includes a dashboard, priority list, calendar, in-app reminders, and account settings.
+A web-based student task management application that helps students organize subjects, activities, projects, and deadlines in one place. It includes a dashboard, priority list, calendar, in-app reminders, and account settings.
 
 ## Features
 
