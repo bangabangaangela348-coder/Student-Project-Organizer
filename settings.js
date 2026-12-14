@@ -3,10 +3,10 @@
 
 const Settings = (() => {
   function render() {
-    const u = Store.currentUser();
-    if (!u) return;
+    const u = Store.currentUser(); // gets current log in user
+    if (!u) return; // stop if there is no active user
 
-    $("#profileRows").innerHTML = [
+    $("#profileRows").innerHTML = [  //user dp info
       ["Full name", u.fullName], ["Username", u.username], ["Email", u.email]
     ].map(([k, v], i, arr) =>
       `<div class="settings-row ${i === arr.length - 1 ? "no-border" : ""}"><span>${k}</span><span>${esc(v)}</span></div>`).join("");
