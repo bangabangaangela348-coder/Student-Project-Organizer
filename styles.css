@@ -785,7 +785,7 @@ textarea {
 }
 
 /* ================================================================= SUBJECTS ==================================================================== */
-.subject-card {
+.subject-card { /* it controls the apperance of each subject container */
   display: flex;
   align-items: center;
   gap: 15px;
